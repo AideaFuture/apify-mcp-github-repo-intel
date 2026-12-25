@@ -1,0 +1,33 @@
+{
+  "name": "apify-mcp-github-repo-intel",
+  "version": "1.0.0",
+  "description": "Ultra-fast, zero-browser Apify Actor & MCP tool auditing GitHub repository health, bus-factor risk, maintenance status, license compliance, release cadence, and supply-chain security signals (<2.5 KB JSON).",
+  "type": "module",
+  "license": "MIT",
+  "author": "AideaFuture",
+  "main": "src/main.mjs",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node src/main.mjs",
+    "local": "node src/main.mjs --local",
+    "test": "node --test test/intel-scorer.test.mjs",
+    "check": "node --check src/repo-parser.mjs && node --check src/intel-scorer.mjs && node --check src/main.mjs && node --check test/intel-scorer.test.mjs"
+  },
+  "dependencies": {
+    "apify": "^3.2.6"
+  },
+  "keywords": [
+    "apify",
+    "actor",
+    "mcp",
+    "github",
+    "due-diligence",
+    "supply-chain",
+    "bus-factor",
+    "license",
+    "open-source",
+    "ai-agent"
+  ]
+}
