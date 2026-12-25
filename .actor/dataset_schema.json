@@ -1,0 +1,97 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "repo": {
+      "type": "string",
+      "description": "Canonical GitHub repository slug (owner/repo)."
+    },
+    "url": {
+      "type": "string",
+      "description": "Canonical GitHub repository HTML URL."
+    },
+    "healthScore": {
+      "type": "integer",
+      "description": "Deterministic supply-chain & maintenance health score (0-100)."
+    },
+    "grade": {
+      "type": "string",
+      "description": "Letter grade derived from healthScore (A+, A, B, C, D, F)."
+    },
+    "maintenanceStatus": {
+      "type": "string",
+      "description": "Maintenance classification: active, slowing, stale, or archived."
+    },
+    "busFactorRisk": {
+      "type": "string",
+      "description": "Concentration risk among top contributors: low, medium, high, critical, or unknown."
+    },
+    "topContributorSharePct": {
+      "type": "number",
+      "description": "Percentage of top-10 sampled contributions authored by the #1 contributor."
+    },
+    "licenseSpdx": {
+      "type": "string",
+      "description": "SPDX license identifier reported by GitHub, if any."
+    },
+    "licenseCategory": {
+      "type": "string",
+      "description": "License category: permissive, weak-copyleft, copyleft, custom, none, or unknown."
+    },
+    "releaseCadenceDays": {
+      "type": "number",
+      "description": "Median days between consecutive non-draft releases."
+    },
+    "metrics": {
+      "type": "object",
+      "description": "Core repo metrics: stars, forks, openIssues, watchers, commitsLast90d, releasesCount, daysSinceLastPush."
+    },
+    "securitySignals": {
+      "type": "object",
+      "description": "Security & governance signals: archived, isFork, hasSecurityPolicy, hasCodeOfConduct, hasContributing, openIssuesPerStar."
+    },
+    "warnings": {
+      "type": "array",
+      "description": "Detected license, maintenance, bus-factor, or partial-data warnings."
+    },
+    "recommendation": {
+      "type": "string",
+      "description": "Actionable due-diligence verdict: adopt, adopt-with-review, caution, or avoid."
+    },
+    "tokenOptimizedMarkdown": {
+      "type": "string",
+      "description": "Compact Markdown scorecard (<2.5 KB total JSON item budget) for MCP agent context."
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "GitHub Repo Health Overview",
+      "transformation": {
+        "fields": [
+          "repo",
+          "healthScore",
+          "grade",
+          "maintenanceStatus",
+          "busFactorRisk",
+          "licenseCategory",
+          "releaseCadenceDays",
+          "recommendation",
+          "warnings"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "repo": { "label": "Repository", "format": "text" },
+          "healthScore": { "label": "Score", "format": "number" },
+          "grade": { "label": "Grade", "format": "text" },
+          "maintenanceStatus": { "label": "Maintenance", "format": "text" },
+          "busFactorRisk": { "label": "Bus Factor", "format": "text" },
+          "licenseCategory": { "label": "License", "format": "text" },
+          "releaseCadenceDays": { "label": "Cadence (d)", "format": "number" },
+          "recommendation": { "label": "Recommendation", "format": "text" },
+          "warnings": { "label": "Warnings", "format": "array" }
+        }
+      }
+    }
+  }
+}
