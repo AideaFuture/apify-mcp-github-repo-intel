@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "apify-mcp-github-repo-intel",
+  "title": "MCP GitHub Repo Health, Bus-Factor & Supply-Chain Intel",
+  "description": "Ultra-fast (<1s), zero-browser GitHub repository due-diligence auditor for AI coding agents and MCP servers. Scores health (0-100), bus-factor risk, maintenance status, license category, release cadence, and security signals into compact (<2.5 KB) JSON.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "js-start"
+  },
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}
