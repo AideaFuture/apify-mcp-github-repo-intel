@@ -1,0 +1,41 @@
+{
+  "title": "MCP GitHub Repo Intel Input",
+  "description": "Audit one or more public GitHub repositories ('owner/repo' or 'https://github.com/owner/repo') for maintenance health, bus-factor risk, license compliance, release cadence, and supply-chain security signals.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "repos": {
+      "title": "GitHub Repositories",
+      "type": "array",
+      "description": "List of public GitHub repositories as 'owner/repo' or 'https://github.com/owner/repo'.",
+      "editor": "stringList",
+      "default": ["apify/apify-sdk-js"],
+      "prefill": ["apify/apify-sdk-js"]
+    },
+    "githubToken": {
+      "title": "GitHub Token (Optional)",
+      "type": "string",
+      "description": "Optional fine-grained read-only GitHub token to raise API rate limits from 60/hr to 5,000/hr.",
+      "editor": "textfield",
+      "isSecret": true
+    },
+    "timeoutMs": {
+      "title": "Request Timeout (ms)",
+      "type": "integer",
+      "description": "Per-endpoint GitHub REST API timeout in milliseconds.",
+      "editor": "number",
+      "minimum": 1000,
+      "maximum": 20000,
+      "default": 8000,
+      "prefill": 8000
+    },
+    "includeMarkdownSummary": {
+      "title": "Include Agent-Ready Markdown Summary",
+      "type": "boolean",
+      "description": "Include a concise tokenOptimizedMarkdown digest sized for LLM/MCP context windows (<2.5 KB total).",
+      "editor": "checkbox",
+      "default": true
+    }
+  },
+  "required": ["repos"]
+}
