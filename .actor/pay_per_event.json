@@ -1,0 +1,18 @@
+[
+  {
+    "actor-start": {
+      "eventTitle": "Actor run start",
+      "eventDescription": "Flat base fee per Actor execution to initialize the zero-browser runtime.",
+      "eventPriceUsd": 0.001,
+      "isPrimaryEvent": false
+    }
+  },
+  {
+    "repo-intel-audited": {
+      "eventTitle": "GitHub repository audited",
+      "eventDescription": "Charged once per successfully audited GitHub repository returning a compact <2.5 KB health, bus-factor, license, and supply-chain scorecard. Invalid inputs, 404s, and rate-limited primary lookups are never charged.",
+      "eventPriceUsd": 0.01,
+      "isPrimaryEvent": true
+    }
+  }
+]
